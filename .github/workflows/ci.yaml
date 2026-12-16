@@ -47,6 +47,16 @@ jobs:
         run: mvn package
 
 
-   
-
-            
+      # 7. SonarQube Scan
+      - name: Tomcat
+        env:
+          TOMCAT_USER: ${{ secrets.TOMCAT_USER }}
+          TOMCAT_PASSWORD: ${{ secrets.TOMCAT_PASSWORD }}
+          TOMCAT_HOST_URL: ${{ secrets.TOMCAT_HOST_URL }}
+        run: |
+        
+            -Dtomcat.projectKey=train \
+            -Dtomcat.projectName=TrainBook \
+            -Dtomcat.host.url="$TOMCAT_HOST_URL" \
+            -Dtomcat.user="$TOMCAT_USER"\
+            -Dtomcat.password="$TOMCAT_PASSWORD"
